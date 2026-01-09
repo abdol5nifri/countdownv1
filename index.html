@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عداد عيد الميلاد الشخصي 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* متغيرات التصميم */
+        :root {
+            /* الألوان - الوضع النهاري */
+            --color-primary: #4361ee;
+            --color-secondary: #3a0ca3;
+            --color-accent: #f72585;
+            --color-success: #4cc9f0;
+            --color-warning: #f9c74f;
+            --color-text: #2b2d42;
+            --color-text-light: #8d99ae;
+            --color-bg: #f8f9fa;
+            --color-card: #ffffff;
+            --color-shadow: rgba(0, 0, 0, 0.08);
+            --color-shadow-dark: rgba(0, 0, 0, 0.15);
+            --color-input: #e9ecef;
+            --color-ad: #f0f7ff;
+            --color-ad-red: #ff0000; /* لون تحديد المنطقة الإعلانية */
+            
+            /* الزوايا والتأثيرات */
+            --border-radius: 20px;
+            --border-radius-sm: 12px;
+            --border-radius-xs: 8px;
+            --transition: all 0.3s ease;
+            
+            /* أحجام الخطوط السائلة */
+            --font-size-title: clamp(1.5rem, 4vw, 2.5rem);
+            --font-size-subtitle: clamp(1.1rem, 2.5vw, 1.5rem);
+            --font-size-large: clamp(2rem, 5vw, 3.5rem);
+            --font-size-medium: clamp(1rem, 2vw, 1.2rem);
+            --font-size-small: clamp(0.8rem, 1.5vw, 0.95rem);
+            --font-size-xsmall: clamp(0.7rem, 1.5vw, 0.85rem);
+            
+            /* الهوامش والمسافات */
+            --spacing-xs: clamp(4px, 1vw, 8px);
+            --spacing-sm: clamp(8px, 2vw, 16px);
+            --spacing-md: clamp(16px, 3vw, 24px);
+            --spacing-lg: clamp(24px, 4vw, 32px);
+            --spacing-xl: clamp(32px, 5vw, 48px);
+        }
+
+        /* الوضع الليلي */
+        [data-theme="dark"] {
+            --color-primary: #5a6ff0;
+            --color-secondary: #4a1fb8;
+            --color-accent: #ff3d9a;
+            --color-success: #6bd7f5;
+            --color-warning: #ffd166;
+            --color-text: #edf2f4;
+            --color-text-light: #adb5bd;
+            --color-bg: #121826;
+            --color-card: #1e293b;
+            --color-shadow: rgba(0, 0, 0, 0.25);
+            --color-shadow-dark: rgba(0, 0, 0, 0.4);
+            --color-input: #2d3748;
+            --color-ad: #1a2536;
+            --color-ad-red: #ff3333; /* لون تحديد المنطقة الإعلانية في الوضع الليلي */
+        }
+
+        /* إعادة تعيين وإعدادات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            height: 100%;
+            overflow: hidden;
+            transition: var(--transition);
+            text-align: center;
+            padding: var(--spacing-sm);
+            display: flex;
+            flex-direction: column;
+            max-width: 100vw;
+            max-height: 100vh;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* إخفاء السكرول مع الحفاظ على الوظيفة */
+        .container {
+            width: 100%;
+            height: 100%;
+            max-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* زخرفة الكونفيتي (SVG) */
+        .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        .confetti svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* شريط الزينة العلوي */
+        .decoration-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .decoration-top svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* الرأس */
+        header {
+            padding: var(--spacing-md) var(--spacing-sm) var(--spacing-sm);
+            position: relative;
+            z-index: 3;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: var(--font-size-title);
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+            text-shadow: 0 2px 4px var(--color-shadow);
+        }
+
+        .subtitle {
+            font-size: var(--font-size-small);
+            color: var(--color-text-light);
+            font-weight: 400;
+        }
+
+        /* المحتوى الرئيسي */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 0 var(--spacing-sm) var(--spacing-sm);
+            position: relative;
+            z-index: 3;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        /* === مساحة الإعلان الجديدة (محددة باللون الأحمر) === */
+        .ad-space {
+            background-color: var(--color-ad);
+            border: 2px solid var(--color-ad-red);
+            border-radius: var(--border-radius-sm);
+            padding: var(--spacing-md);
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            z-index: 4;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .ad-space::before {
+            content: "مساحة إعلانية";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-ad-red);
+            color: white;
+            font-size: var(--font-size-xsmall);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .ad-space-content {
+            font-size: var(--font-size-small);
+            color: var(--color-text-light);
+            font-style: italic;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .ad-space-link {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-ad-red), #ff6666);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: var(--font-size-xsmall);
+        }
+
+        .ad-space-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.2);
+        }
+        /* === نهاية مساحة الإعلان === */
+
+        /* بطاقة القلب (تحتوي على وجهين) */
+        .flip-card {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            perspective: 5000px;
+            margin-bottom: var(--spacing-sm);
+            z-index: 3;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            margin-top: 0; /* تم إزالة الهامش العلوي */
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: auto;
+            backface-visibility: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 24px var(--color-shadow);
+            background: var(--color-card);
+            display: flex;
+            flex-direction: column;
+            padding: var(--spacing-md);
+            overflow: hidden;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* الوجه الأمامي (إدخال التاريخ) */
+        .input-title {
+            font-size: var(--font-size-medium);
+            margin-bottom: var(--spacing-md);
+            color: var(--color-primary);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* تصميم مدخل التاريخ بالأسهم */
+        .date-input-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            width: 100%;
+        }
+
+        /* حاوية اختيار التاريخ بالأسهم */
+        .arrow-date-selector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            position: relative;
+        }
+
+        .date-arrow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-xs);
+            flex: 1;
+            max-width: 110px;
+            position: relative;
+        }
+
+        .date-label-arrow {
+            font-size: var(--font-size-xsmall);
+            color: var(--color-text-light);
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        /* مربع القيمة */
+        .date-value-box {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-sm);
+            background: var(--color-input);
+            border: 2px solid transparent;
+            border-radius: var(--border-radius-sm);
+            font-family: 'Cairo', sans-serif;
+            font-size: var(--font-size-small);
+            font-weight: 600;
+            color: var(--color-text);
+            text-align: center;
+            transition: var(--transition);
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .date-value-box.active {
+            border-color: var(--color-primary);
+            background: var(--color-card);
+            box-shadow: 0 4px 12px var(--color-shadow);
+        }
+
+        /* الأسهم تحت كل خانة - مصغرة */
+        .arrows-below-container {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-xs);
+            width: 100%;
+            
+        }
+
+        .arrow-btn-below {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            opacity: 0.8;
+            box-shadow: 0 2px 6px var(--color-shadow);
+        }
+
+        .arrow-btn-below:hover {
+            opacity: 1;
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px var(--color-shadow-dark);
+        }
+
+        .arrow-btn-below:active {
+            transform: scale(0.95);
+        }
+
+        /* تأثير التغيير */
+        .date-value {
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .date-value.changing {
+            opacity: 0.5;
+            transform: translateY(5px);
+        }
+
+        /* زر الحساب */
+        .btn-calculate {
+            background: linear-gradient(135deg, var(--color-accent), #ff8fab);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            font-family: 'Cairo', sans-serif;
+            font-size: var(--font-size-medium);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            box-shadow: 0 4px 12px var(--color-shadow);
+            transition: var(--transition);
+            width: 100%;
+            margin-top: var(--spacing-sm);
+        }
+
+        .btn-calculate:hover, .btn-calculate:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px var(--color-shadow-dark);
+            outline: none;
+        }
+
+        .btn-calculate:active {
+            transform: translateY(0);
+        }
+
+        .btn-calculate:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* نص التلميح */
+        .hint {
+            font-size: var(--font-size-xsmall);
+            color: var(--color-text-light);
+            margin-top: var(--spacing-xs);
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        /* الوجه الخلفي (كل شيء معاً) */
+        .result-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .result-header {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .result-title {
+            font-size: var(--font-size-medium);
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            text-align: center;
+        }
+
+        .date-row {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .date-item {
+            flex: 1;
+            padding: var(--spacing-sm);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: var(--border-radius-sm);
+            color: white;
+            min-width: 140px;
+        }
+
+        .date-label {
+            font-size: var(--font-size-small);
+            opacity: 0.9;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .date-value-result {
+            font-size: var(--font-size-medium);
+            font-weight: 600;
+        }
+
+        /* عداد العد التنازلي - صف واحد */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: var(--spacing-xs);
+            justify-content: center;
+            margin-bottom: var(--spacing-sm);
+            height: auto;
+            align-content: center;
+        }
+
+        .countdown-item {
+            background: var(--color-card);
+            border-radius: var(--border-radius-xs);
+            padding: var(--spacing-xs);
+            box-shadow: 0 4px 12px var(--color-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+            min-height: 70px;
+            height: 100%;
+            max-height: 90px;
+        }
+
+        .countdown-value {
+            font-size: var(--font-size-large);
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1;
+            margin-bottom: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .countdown-label {
+            font-size: var(--font-size-xsmall);
+            color: var(--color-text-light);
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* قسم الإعلان داخل البطاقة */
+        .ad-section {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(58, 12, 163, 0.1));
+            border-radius: var(--border-radius-sm);
+            padding: var(--spacing-sm);
+            margin-top: var(--spacing-xs);
+            position: relative;
+            border: 1px dashed var(--color-primary);
+            text-align: center;
+        }
+
+        .ad-label {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: var(--color-primary);
+            color: white;
+            font-size: var(--font-size-xsmall);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .ad-title {
+            font-size: var(--font-size-small);
+            color: var(--color-primary);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .ad-text {
+            font-size: var(--font-size-xsmall);
+            color: var(--color-text);
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.5;
+        }
+
+        .ad-link {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-success), var(--color-primary));
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            width: 100%;
+            text-align: center;
+            font-size: var(--font-size-xsmall);
+        }
+
+        .ad-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* زر العودة */
+        .back-btn {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: none;
+            border: none;
+            color: var(--color-text-light);
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 5;
+        }
+
+        .back-btn:hover, .back-btn:focus {
+            background: var(--color-input);
+            color: var(--color-text);
+            outline: none;
+        }
+
+        /* تلميح المنطقة الزمنية */
+        .timezone-hint {
+            font-size: var(--font-size-xsmall);
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-sm);
+            text-align: center;
+        }
+
+        /* التذييل */
+        footer {
+            padding: var(--spacing-md) var(--spacing-sm);
+            position: relative;
+            z-index: 3;
+            flex-shrink: 0;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--color-card);
+            border: none;
+            border-radius: 50px;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            font-family: 'Cairo', sans-serif;
+            font-size: var(--font-size-medium);
+            font-weight: 600;
+            color: var(--color-text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            box-shadow: 0 4px 12px var(--color-shadow);
+            transition: var(--transition);
+            min-width: 140px;
+        }
+
+        .btn:hover, .btn:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px var(--color-shadow-dark);
+            outline: none;
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-theme {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+        }
+
+        .btn-share {
+            background: linear-gradient(135deg, var(--color-accent), #ff8fab);
+            color: white;
+        }
+
+        /* رسالة التهنئة */
+        .celebration-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .celebration-message.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .celebration-content {
+            background: var(--color-card);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-xl);
+            max-width: 90%;
+            width: 500px;
+            text-align: center;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8);
+            transition: transform 0.5s ease;
+        }
+
+        .celebration-message.active .celebration-content {
+            transform: scale(1);
+        }
+
+        .celebration-title {
+            font-size: var(--font-size-title);
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .celebration-text {
+            font-size: var(--font-size-medium);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.8;
+        }
+
+        .btn-close {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            font-family: 'Cairo', sans-serif;
+            font-size: var(--font-size-medium);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: var(--spacing-md);
+        }
+
+        /* الحل: المساحة الإعلانية تتحرك مع البطاقة لكنها في المقدمة */
+        .ad-space-fixed {
+            background-color: var(--color-ad);
+            border: 2px solid var(--color-ad-red);
+            border-radius: var(--border-radius-sm);
+            padding: var(--spacing-md);
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.1);
+            width: calc(100% - var(--spacing-sm) * 2);
+            max-width: 800px;
+            z-index: 10;
+            top: 120px; /* تحت الرأس مباشرة */
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: auto;
+        }
+
+        .ad-space-fixed::before {
+            content: "مساحة إعلانية";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-ad-red);
+            color: white;
+            font-size: var(--font-size-xsmall);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        /* جعل المحتوى الرئيسي يأخذ المساحة الكاملة */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding-top: 140px; /* مساحة للمساحة الإعلانية */
+        }
+
+        /* دعم prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            
+            .flip-card-inner {
+                transition: none;
+            }
+            
+            .countdown-item:hover,
+            .btn:hover,
+            .btn:focus,
+            .btn-calculate:hover,
+            .btn-calculate:focus,
+            .arrow-btn-below:hover,
+            .back-btn:hover,
+            .back-btn:focus,
+            .ad-link:hover,
+            .ad-space-link:hover {
+                transform: none;
+            }
+        }
+
+        /* استجابة للشاشات الصغيرة */
+        @media (max-width: 480px) {
+            .flip-card {
+                height: 500px;
+            }
+            
+            .arrow-date-selector {
+                gap: var(--spacing-xs);
+            }
+            
+            .date-arrow-container {
+                max-width: 95px;
+            }
+            
+            .date-value-box {
+                min-height: 60px;
+                padding: var(--spacing-sm);
+                font-size: var(--font-size-small);
+            }
+            
+            .arrow-btn-below {
+                width: 25px;
+                height: 25px;
+                font-size: 0.7rem;
+            }
+            
+            .countdown-item {
+                min-height: 65px;
+                padding: 6px;
+            }
+            
+            .countdown-value {
+                font-size: clamp(1.3rem, 4vw, 1.8rem);
+            }
+            
+            .date-item {
+                min-width: 120px;
+            }
+            
+            .date-row {
+                flex-direction: column;
+                gap: var(--spacing-xs);
+            }
+            
+            .ad-space-fixed {
+                min-height: 100px;
+                padding: var(--spacing-sm);
+                top: 110px; /* تعديل للمساحة الأصغر */
+            }
+            
+            .main-content {
+                padding-top: 130px; /* تعديل للمساحة الأصغر */
+            }
+        }
+
+        /* استجابة للشاشات المتوسطة */
+        @media (max-width: 768px) {
+            .flip-card {
+                height: 480px;
+            }
+            
+            .countdown-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 4px;
+            }
+            
+            .arrow-date-selector {
+                gap: var(--spacing-sm);
+            }
+            
+            .ad-space-fixed {
+                min-height: 110px;
+            }
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 3px;
+        }
+
+        /* حالة التركيز للوصول */
+        :focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="main-container">
+        <!-- زخرفة الكونفيتي -->
+        <div class="confetti" id="confetti"></div>
+        
+        <!-- شريط الزينة العلوي -->
+        <div class="decoration-top">
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none">
+                <path d="M0,0 L20,10 L40,0 L60,10 L80,0 L100,10 L100,0 L0,0 Z" fill="var(--color-accent)" opacity="0.3"/>
+                <path d="M0,5 L10,10 L20,5 L30,10 L40,5 L50,10 L60,5 L70,10 L80,5 L90,10 L100,5 L100,0 L0,0 Z" fill="var(--color-success)" opacity="0.3"/>
+            </svg>
+        </div>
+        
+        <!-- الرأس -->
+        <header>
+            <h1 class="logo">عداد عيد ميلادي</h1>
+            <p class="subtitle">احسب المتبقي لعيد ميلادك القادم</p>
+        </header>
+        
+        <!-- مساحة الإعلان (محددة باللون الأحمر) - خارج البطاقة وثابتة -->
+        <div class="ad-space-fixed" id="ad-space-fixed">
+            <div class="ad-space-content">
+                مساحة إعلانية فارغة - يمكنك وضع إعلانك هنا
+            </div>
+            <a href="https://www.example.com/advertise" target="_blank" class="ad-space-link">
+                <i class="fas fa-bullhorn"></i>
+                احجز هذه المساحة الإعلانية
+            </a>
+        </div>
+        
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- بطاقة القلب (تحتوي على وجهين) -->
+            <div class="flip-card" id="flip-card">
+                <div class="flip-card-inner">
+                    <!-- الوجه الأمامي (إدخال التاريخ بالأسهم) -->
+                    <div class="flip-card-front">
+                        <h3 class="input-title">أدخل تاريخ ميلادك</h3>
+                        <div class="date-input-container">
+                            <!-- اختيار التاريخ بالأسهم تحت كل خانة -->
+                            <div class="arrow-date-selector">
+                                <!-- اختيار الشهر -->
+                                <div class="date-arrow-container" id="month-container">
+                                    <div class="date-label-arrow">الشهر</div>
+                                    <div class="date-value-box" id="month-box">
+                                        <div class="date-value" id="month-display">يناير</div>
+                                    </div>
+                                    <div class="arrows-below-container">
+                                        <button class="arrow-btn-below arrow-down" data-type="month" data-direction="down">
+                                            <i class="fas fa-chevron-down"></i>
+                                        </button>
+                                        <button class="arrow-btn-below arrow-up" data-type="month" data-direction="up">
+                                            <i class="fas fa-chevron-up"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- اختيار اليوم -->
+                                <div class="date-arrow-container" id="day-container">
+                                    <div class="date-label-arrow">اليوم</div>
+                                    <div class="date-value-box" id="day-box">
+                                        <div class="date-value" id="day-display">1</div>
+                                    </div>
+                                    <div class="arrows-below-container">
+                                        <button class="arrow-btn-below arrow-down" data-type="day" data-direction="down">
+                                            <i class="fas fa-chevron-down"></i>
+                                        </button>
+                                        <button class="arrow-btn-below arrow-up" data-type="day" data-direction="up">
+                                            <i class="fas fa-chevron-up"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- اختيار السنة -->
+                                <div class="date-arrow-container" id="year-container">
+                                    <div class="date-label-arrow">السنة</div>
+                                    <div class="date-value-box" id="year-box">
+                                        <div class="date-value" id="year-display">2000</div>
+                                    </div>
+                                    <div class="arrows-below-container">
+                                        <button class="arrow-btn-below arrow-down" data-type="year" data-direction="down">
+                                            <i class="fas fa-chevron-down"></i>
+                                        </button>
+                                        <button class="arrow-btn-below arrow-up" data-type="year" data-direction="up">
+                                            <i class="fas fa-chevron-up"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-calculate" id="calculate-btn">
+                                <i class="fas fa-calculator"></i>
+                                <span>احسب المتبقي</span>
+                            </button>
+                        </div>
+                        <p class="hint">انقر على الأسهم لتغيير الشهر، اليوم، والسنة</p>
+                    </div>
+                    
+                    <!-- الوجه الخلفي (كل شيء معاً) -->
+                    <div class="flip-card-back">
+                        <button class="back-btn" id="back-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <div class="result-content">
+                            <div class="result-header">
+                                <h3 class="result-title">عداد عيد ميلادك</h3>
+                                <div class="date-row">
+                                    <div class="date-item">
+                                        <div class="date-label">تاريخ الميلاد</div>
+                                        <div class="date-value-result" id="birth-date">--</div>
+                                    </div>
+                                    <div class="date-item">
+                                        <div class="date-label">عيد الميلاد القادم</div>
+                                        <div class="date-value-result" id="next-birthday">--</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- عداد العد التنازلي -->
+                                <div class="countdown-grid" id="countdown-grid">
+                                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                                </div>
+                                
+                                <p class="timezone-hint" id="timezone-hint">يُحدَّث تلقائياً حسب منطقتك الزمنية</p>
+                            </div>
+                            
+                            <!-- قسم الإعلان داخل البطاقة -->
+                            <div class="ad-section">
+                                <div class="ad-label">إعلان</div>
+                                <h4 class="ad-title">🎁 هدية خاصة لك!</h4>
+                                <p class="ad-text">
+                                    بمناسبة اقتراب عيد ميلادك، نقدم لك عرضاً حصرياً! احصل على خصم 30% على دورات البرمجة والتطوير. ابدأ رحلتك في تعلم البرمجة الآن!
+                                </p>
+                                <a href="https://www.example.com/courses" target="_blank" class="ad-link">
+                                    <i class="fas fa-gift"></i>
+                                    احصل على العرض الحصري
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- التذييل -->
+        <footer>
+            <div class="buttons-container">
+                <button class="btn btn-theme" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                    <span>تغيير الثيم</span>
+                </button>
+                <button class="btn btn-share" id="share-btn">
+                    <i class="fas fa-share-alt"></i>
+                    <span>مشاركة</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- رسالة التهنئة عند وصول العد التنازلي للصفر -->
+    <div class="celebration-message" id="celebration-message">
+        <div class="celebration-content">
+            <h2 class="celebration-title">كل عام وأنت بخير! 🎉</h2>
+            <p class="celebration-text">
+                لقد وصل العد التنازلي لصفر! 🎂<br>
+                أتمنى لك عيد ميلاد سعيداً مليئاً بالفرح والحب والإنجازات.<br>
+                هذه هديتي الخاصة لك!
+            </p>
+            <a href="https://www.example.com" target="_blank" class="ad-link" style="margin-top: var(--spacing-sm); margin-bottom: var(--spacing-sm);">
+                <i class="fas fa-gift"></i>
+                هديتي الخاصة لك
+            </a>
+            <button class="btn-close" id="close-celebration">متابعة العد التنازلي</button>
+        </div>
+    </div>
+
+    <script>
+        // تعريف المتغيرات العامة
+        let countdownInterval;
+        let confettiInterval;
+        let nextBirthday;
+        let userBirthDate = null;
+        
+        // القيم الحالية المختارة
+        let selectedMonth = 0; // يناير
+        let selectedDay = 1;
+        let selectedYear = 2000;
+        
+        // عناصر DOM
+        const flipCard = document.getElementById('flip-card');
+        const calculateBtn = document.getElementById('calculate-btn');
+        const backBtn = document.getElementById('back-btn');
+        const countdownGrid = document.getElementById('countdown-grid');
+        const nextBirthdayElement = document.getElementById('next-birthday');
+        const birthDateElement = document.getElementById('birth-date');
+        const timezoneHint = document.getElementById('timezone-hint');
+        const themeToggle = document.getElementById('theme-toggle');
+        const shareBtn = document.getElementById('share-btn');
+        const celebrationMessage = document.getElementById('celebration-message');
+        const closeCelebrationBtn = document.getElementById('close-celebration');
+        const confettiElement = document.getElementById('confetti');
+        const adSpaceFixed = document.getElementById('ad-space-fixed');
+        
+        // عناصر العرض
+        const monthDisplay = document.getElementById('month-display');
+        const dayDisplay = document.getElementById('day-display');
+        const yearDisplay = document.getElementById('year-display');
+        
+        // عناصر الصناديق
+        const monthBox = document.getElementById('month-box');
+        const dayBox = document.getElementById('day-box');
+        const yearBox = document.getElementById('year-box');
+        
+        // أسماء الأشهر بالعربية
+        const monthNames = [
+            'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+            'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+        ];
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+        });
+
+        function initApp() {
+            // إعداد مستمعات الأحداث
+            setupEventListeners();
+            
+            // تهيئة نظام الثيمات
+            initTheme();
+            
+            // تهيئة اختيارات التاريخ بالأسهم
+            initArrowDateSelectors();
+            
+            // تحديث وقت المنطقة
+            updateTimezoneInfo();
+            
+            // عرض إعلان تجريبي في المساحة الإعلانية
+            displayAdInSpace();
+            
+            // ضبط ارتفاع البطاقة بناءً على حجم الشاشة
+            adjustCardHeight();
+            
+            // ضبط موضع المساحة الإعلانية الثابتة
+            adjustAdPosition();
+            
+            // تشغيل الكونفيتي الخفيف عند البدء
+            setTimeout(() => {
+                startConfetti(false);
+            }, 500);
+            
+            // تحديث المواقع عند تغيير حجم النافذة
+            window.addEventListener('resize', function() {
+                adjustCardHeight();
+                adjustAdPosition();
+            });
+        }
+
+        // إعداد مستمعات الأحداث
+        function setupEventListeners() {
+            // زر الحساب
+            calculateBtn.addEventListener('click', calculateCountdown);
+            
+            // زر العودة
+            backBtn.addEventListener('click', flipToFront);
+            
+            // أسهم التغيير تحت كل خانة
+            document.querySelectorAll('.arrow-btn-below').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const type = this.dataset.type;
+                    const direction = this.dataset.direction;
+                    changeValue(type, direction);
+                    
+                    // تفعيل المربع عند النقر على السهم
+                    deactivateAllBoxes();
+                    if (type === 'month') monthBox.classList.add('active');
+                    if (type === 'day') dayBox.classList.add('active');
+                    if (type === 'year') yearBox.classList.add('active');
+                });
+            });
+            
+            // تفعيل/تعطيل الصناديق عند النقر عليها
+            [monthBox, dayBox, yearBox].forEach(box => {
+                box.addEventListener('click', function() {
+                    // تفعيل هذا الصندوق فقط
+                    deactivateAllBoxes();
+                    this.classList.add('active');
+                });
+            });
+            
+            // تعطيل الصناديق عند النقر خارج
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.date-value-box') && !e.target.closest('.arrow-btn-below')) {
+                    deactivateAllBoxes();
+                }
+            });
+            
+            // إغلاق رسالة التهنئة
+            closeCelebrationBtn.addEventListener('click', closeCelebration);
+            
+            // زر المشاركة
+            shareBtn.addEventListener('click', shareCountdown);
+            
+            // إعلان المساحة الإعلانية عند النقر عليها
+            adSpaceFixed.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') return; // لا تفعل أي شيء إذا نقر على الرابط
+                
+                if (!this.classList.contains('ad-space-clicked')) {
+                    alert('هذه مساحة إعلانية. يمكنك وضع إعلانك الخاص هنا!');
+                    this.classList.add('ad-space-clicked');
+                    
+                    // تغيير لون الإطار بعد النقر
+                    this.style.borderColor = '#4361ee';
+                    this.style.boxShadow = '0 4px 12px rgba(67, 97, 238, 0.2)';
+                }
+            });
+        }
+
+        // عرض إعلان في المساحة الإعلانية
+        function displayAdInSpace() {
+            const ads = [
+                {
+                    content: "خصم 50% على الهدايا الرقمية! قدم لنفسك أو لأحبابك هدية رقمية مميزة.",
+                    linkText: "تصفح الهدايا الآن",
+                    linkUrl: "https://www.example.com/gifts"
+                },
+                {
+                    content: "احتفل بعيد ميلادك بطريقة مميزة! احجز مكانك في أحدث المطاعم والفعاليات.",
+                    linkText: "اكتشف العروض",
+                    linkUrl: "https://www.example.com/events"
+                },
+                {
+                    content: "تسوق أفضل الهدايا والتخفيضات بمناسبة أعياد الميلاد. عروض حصرية تنتهي قريباً!",
+                    linkText: "تسوق الآن",
+                    linkUrl: "https://www.example.com/shop"
+                }
+            ];
+            
+            // اختيار إعلان عشوائي
+            const randomAd = ads[Math.floor(Math.random() * ads.length)];
+            
+            // تحديث محتوى المساحة الإعلانية
+            const adContent = adSpaceFixed.querySelector('.ad-space-content');
+            const adLink = adSpaceFixed.querySelector('.ad-space-link');
+            
+            adContent.textContent = randomAd.content;
+            adLink.textContent = randomAd.linkText;
+            adLink.href = randomAd.linkUrl;
+            
+            // تغيير الإعلان كل 30 ثانية
+            setInterval(() => {
+                const newRandomAd = ads[Math.floor(Math.random() * ads.length)];
+                adContent.textContent = newRandomAd.content;
+                adLink.textContent = newRandomAd.linkText;
+                adLink.href = newRandomAd.linkUrl;
+            }, 30000);
+        }
+
+        // ضبط ارتفاع البطاقة بناءً على حجم الشاشة
+        function adjustCardHeight() {
+            const flipCardElement = document.querySelector('.flip-card');
+            const windowHeight = window.innerHeight;
+            const headerHeight = document.querySelector('header').offsetHeight;
+            const footerHeight = document.querySelector('footer').offsetHeight;
+            const adHeight = adSpaceFixed.offsetHeight;
+            
+            // حساب الارتفاع المتاح للبطاقة
+            const availableHeight = windowHeight - headerHeight - footerHeight - adHeight - 100;
+            
+            // ضبط ارتفاع البطاقة
+            if (window.innerWidth <= 480) {
+                flipCardElement.style.height = Math.min(500, availableHeight) + 'px';
+            } else if (window.innerWidth <= 768) {
+                flipCardElement.style.height = Math.min(480, availableHeight) + 'px';
+            } else {
+                flipCardElement.style.height = Math.min(500, availableHeight) + 'px';
+            }
+        }
+
+        // ضبط موضع المساحة الإعلانية الثابتة
+        function adjustAdPosition() {
+            const headerHeight = document.querySelector('header').offsetHeight;
+            adSpaceFixed.style.top = (headerHeight + 10) + 'px';
+            
+            // تحديث padding-top للمحتوى الرئيسي
+            const mainContent = document.querySelector('.main-content');
+            mainContent.style.paddingTop = (adSpaceFixed.offsetHeight + 20) + 'px';
+        }
+
+        // قلب البطاقة إلى الأمام
+        function flipToFront() {
+            flipCard.classList.remove('flipped');
+        }
+
+        // قلب البطاقة إلى الخلف
+        function flipToBack() {
+            flipCard.classList.add('flipped');
+        }
+
+        // تهيئة نظام الثيمات
+        function initTheme() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedTheme = localStorage.getItem('birthday-countdown-theme');
+            
+            let initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+            setTheme(initialTheme);
+            updateThemeToggleIcon(initialTheme);
+            
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                if (!localStorage.getItem('birthday-countdown-theme')) {
+                    setTheme(e.matches ? 'dark' : 'light');
+                    updateThemeToggleIcon(e.matches ? 'dark' : 'light');
+                }
+            });
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('birthday-countdown-theme', theme);
+            updateThemeToggleIcon(theme);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        }
+
+        function updateThemeToggleIcon(theme) {
+            const icon = themeToggle.querySelector('i');
+            const text = themeToggle.querySelector('span');
+            
+            if (theme === 'dark') {
+                icon.className = 'fas fa-sun';
+                text.textContent = 'الوضوح النهاري';
+            } else {
+                icon.className = 'fas fa-moon';
+                text.textContent = 'الوضوح الليلي';
+            }
+        }
+
+        // تهيئة اختيارات التاريخ بالأسهم
+        function initArrowDateSelectors() {
+            // تعيين التاريخ الافتراضي (20 سنة مضت)
+            const today = new Date();
+            const defaultDate = new Date(today.getFullYear() - 20, today.getMonth(), today.getDate());
+            
+            selectedMonth = defaultDate.getMonth();
+            selectedDay = defaultDate.getDate();
+            selectedYear = defaultDate.getFullYear();
+            
+            // تحديث العروض
+            updateMonthDisplay();
+            updateDayDisplay();
+            updateYearDisplay();
+        }
+
+        // تحديث عرض الشهر
+        function updateMonthDisplay() {
+            monthDisplay.textContent = monthNames[selectedMonth];
+        }
+
+        // تحديث عرض اليوم
+        function updateDayDisplay() {
+            dayDisplay.textContent = selectedDay;
+        }
+
+        // تحديث عرض السنة
+        function updateYearDisplay() {
+            yearDisplay.textContent = selectedYear;
+        }
+
+        // تغيير القيمة بواسطة السهم
+        function changeValue(type, direction) {
+            let displayElement, maxValue, minValue;
+            
+            switch(type) {
+                case 'month':
+                    maxValue = 11; // 0-11
+                    minValue = 0;
+                    displayElement = monthDisplay;
+                    break;
+                case 'day':
+                    // الحصول على عدد الأيام في الشهر الحالي
+                    const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+                    maxValue = daysInMonth;
+                    minValue = 1;
+                    displayElement = dayDisplay;
+                    break;
+                case 'year':
+                    maxValue = new Date().getFullYear();
+                    minValue = 1900;
+                    displayElement = yearDisplay;
+                    break;
+            }
+            
+            // إضافة تأثير التغيير
+            displayElement.classList.add('changing');
+            
+            setTimeout(() => {
+                let newValue;
+                if (type === 'month') {
+                    newValue = direction === 'up' ? 
+                        (selectedMonth === maxValue ? minValue : selectedMonth + 1) :
+                        (selectedMonth === minValue ? maxValue : selectedMonth - 1);
+                    selectedMonth = newValue;
+                    updateMonthDisplay();
+                    
+                    // تحديث أيام الشهر لأن عدد الأيام قد يتغير
+                    validateDaySelection();
+                    updateDayDisplay();
+                } 
+                else if (type === 'day') {
+                    newValue = direction === 'up' ? 
+                        (selectedDay === maxValue ? minValue : selectedDay + 1) :
+                        (selectedDay === minValue ? maxValue : selectedDay - 1);
+                    selectedDay = newValue;
+                    updateDayDisplay();
+                }
+                else if (type === 'year') {
+                    newValue = direction === 'up' ? 
+                        (selectedYear === maxValue ? minValue : selectedYear + 1) :
+                        (selectedYear === minValue ? maxValue : selectedYear - 1);
+                    selectedYear = newValue;
+                    updateYearDisplay();
+                    
+                    // تحديث أيام الشهر (لشهر فبراير في السنوات الكبيسة)
+                    validateDaySelection();
+                    updateDayDisplay();
+                }
+                
+                // إزالة تأثير التغيير
+                setTimeout(() => {
+                    displayElement.classList.remove('changing');
+                }, 150);
+            }, 150);
+        }
+
+        // التحقق من أن اليوم المحدد ضمن النطاق الصحيح للشهر والسنة
+        function validateDaySelection() {
+            const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+            if (selectedDay > daysInMonth) {
+                selectedDay = daysInMonth;
+            }
+        }
+
+        // تعطيل جميع الصناديق
+        function deactivateAllBoxes() {
+            [monthBox, dayBox, yearBox].forEach(box => {
+                box.classList.remove('active');
+            });
+        }
+
+        // تحديث معلومات المنطقة الزمنية
+        function updateTimezoneInfo() {
+            try {
+                const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                timezoneHint.textContent = `يُحدَّث تلقائياً حسب منطقتك الزمنية (${timezone})`;
+            } catch (e) {
+                timezoneHint.textContent = 'يُحدَّث تلقائياً حسب منطقتك الزمنية';
+            }
+        }
+
+        // حساب العد التنازلي
+        function calculateCountdown() {
+            // إنشاء تاريخ الميلاد
+            userBirthDate = new Date(selectedYear, selectedMonth, selectedDay);
+            
+            // التحقق من صحة التاريخ
+            if (isNaN(userBirthDate.getTime())) {
+                alert('الرجاء اختيار تاريخ ميلاد صحيح');
+                return;
+            }
+            
+            // التحقق من أن التاريخ ليس في المستقبل
+            const today = new Date();
+            if (userBirthDate > today) {
+                alert('تاريخ الميلاد يجب أن يكون في الماضي');
+                return;
+            }
+            
+            // التحقق من أن عمر المستخدم معقول (أقل من 150 سنة)
+            const age = today.getFullYear() - userBirthDate.getFullYear();
+            if (age > 150) {
+                alert('الرجاء اختيار تاريخ ميلاد صحيح (العمر يجب أن يكون أقل من 150 سنة)');
+                return;
+            }
+            
+            // عرض تاريخ الميلاد
+            birthDateElement.textContent = formatDateArabic(userBirthDate);
+            
+            // حساب تاريخ عيد الميلاد القادم
+            nextBirthday = calculateNextBirthday(userBirthDate);
+            
+            // عرض تاريخ عيد الميلاد القادم
+            nextBirthdayElement.textContent = formatDateArabic(nextBirthday);
+            
+            // قلب البطاقة لإظهار النتائج
+            flipToBack();
+            
+            // إعداد وحدات العد التنازلي
+            initCountdownUnits();
+            
+            // بدء العد التنازلي
+            startCountdown();
+            
+            // تشغيل الكونفيتي
+            startConfetti(false);
+            
+            // تعطيل الصناديق النشطة
+            deactivateAllBoxes();
+        }
+
+        // تنسيق التاريخ بالعربية
+        function formatDateArabic(date) {
+            const day = date.getDate();
+            const month = monthNames[date.getMonth()];
+            const year = date.getFullYear();
+            return `${day} ${month} ${year}`;
+        }
+
+        // حساب تاريخ عيد الميلاد القادم
+        function calculateNextBirthday(birthDate) {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            
+            // إنشاء تاريخ عيد الميلاد لهذه السنة
+            const birthdayThisYear = new Date(currentYear, birthDate.getMonth(), birthDate.getDate());
+            
+            // إذا كان عيد الميلاد لهذه السنة قد مضى، نستخدم السنة القادمة
+            if (now > birthdayThisYear) {
+                return new Date(currentYear + 1, birthDate.getMonth(), birthDate.getDate());
+            } else {
+                return birthdayThisYear;
+            }
+        }
+
+        // تهيئة وحدات العد التنازلي (صف واحد)
+        function initCountdownUnits() {
+            // مسح الوحدات القديمة
+            countdownGrid.innerHTML = '';
+            
+            const units = [
+                { id: 'months', label: 'أشهر', value: '00' },
+                { id: 'days', label: 'أيام', value: '00' },
+                { id: 'hours', label: 'ساعات', value: '00' },
+                { id: 'minutes', label: 'دقائق', value: '00' },
+                { id: 'seconds', label: 'ثواني', value: '00' }
+            ];
+            
+            // إنشاء وحدات العد التنازلي
+            units.forEach(unit => {
+                const unitElement = document.createElement('div');
+                unitElement.className = 'countdown-item';
+                unitElement.id = unit.id;
+                unitElement.innerHTML = `
+                    <div class="countdown-value">${unit.value}</div>
+                    <div class="countdown-label">${unit.label}</div>
+                `;
+                countdownGrid.appendChild(unitElement);
+            });
+        }
+
+        // بدء العد التنازلي
+        function startCountdown() {
+            // إيقاف أي عد تنازلي سابق
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            // تحديث العد التنازلي فوراً
+            updateCountdown();
+            
+            // تحديث العد التنازلي كل ثانية
+            countdownInterval = setInterval(updateCountdown, 1000);
+        }
+
+        // تحديث العد التنازلي
+        function updateCountdown() {
+            if (!nextBirthday) return;
+            
+            const timeDiff = calculateTimeDifference(nextBirthday);
+            updateCountdownDisplay(timeDiff);
+            
+            // إذا وصل العد التنازلي للصفر
+            if (timeDiff.isZero) {
+                showCelebration();
+            }
+        }
+
+        // حساب الفارق الزمني
+        function calculateTimeDifference(targetDate) {
+            const now = new Date();
+            let diff = targetDate - now;
+            
+            // إذا وصل العد التنازلي للصفر
+            if (diff <= 0) {
+                return {
+                    months: 0,
+                    days: 0,
+                    hours: 0,
+                    minutes: 0,
+                    seconds: 0,
+                    isZero: true
+                };
+            }
+            
+            // حساب الأشهر المتبقية
+            let months = 0;
+            let tempDate = new Date(now);
+            
+            while (tempDate < targetDate) {
+                tempDate.setMonth(tempDate.getMonth() + 1);
+                if (tempDate <= targetDate) {
+                    months++;
+                } else {
+                    tempDate.setMonth(tempDate.getMonth() - 1);
+                    break;
+                }
+            }
+            
+            // حساب الأيام المتبقية بعد الأشهر
+            const daysRemaining = Math.floor((targetDate - tempDate) / (1000 * 60 * 60 * 24));
+            
+            // حساب الساعات والدقائق والثواني
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            return {
+                months,
+                days: daysRemaining,
+                hours,
+                minutes,
+                seconds,
+                isZero: false
+            };
+        }
+
+        // تحديث عرض العد التنازلي
+        function updateCountdownDisplay(timeDiff) {
+            const units = [
+                { id: 'months', value: timeDiff.months },
+                { id: 'days', value: timeDiff.days },
+                { id: 'hours', value: timeDiff.hours },
+                { id: 'minutes', value: timeDiff.minutes },
+                { id: 'seconds', value: timeDiff.seconds }
+            ];
+            
+            // تحديث كل وحدة
+            units.forEach(unit => {
+                const element = document.getElementById(unit.id);
+                if (element) {
+                    const valueElement = element.querySelector('.countdown-value');
+                    const currentValue = parseInt(valueElement.textContent);
+                    const newValue = unit.value;
+                    
+                    // إضافة تأثير التغيير إذا تغير القيمة
+                    if (currentValue !== newValue) {
+                        valueElement.style.opacity = '0.5';
+                        valueElement.style.transform = 'translateY(5px)';
+                        
+                        setTimeout(() => {
+                            valueElement.textContent = formatNumber(newValue);
+                            valueElement.style.opacity = '1';
+                            valueElement.style.transform = 'translateY(0)';
+                        }, 150);
+                    } else {
+                        valueElement.textContent = formatNumber(newValue);
+                    }
+                }
+            });
+        }
+
+        // تنسيق الرقم بإضافة صفر إذا كان أقل من 10
+        function formatNumber(num) {
+            return num < 10 ? `0${num}` : num.toString();
+        }
+
+        // عرض رسالة التهنئة
+        function showCelebration() {
+            // إيقاف العد التنازلي
+            clearInterval(countdownInterval);
+            
+            // عرض رسالة التهنئة
+            celebrationMessage.classList.add('active');
+            
+            // تشغيل الكونفيتي المكثف
+            startConfetti(true);
+            
+            // تحديث تاريخ عيد الميلاد القادم للسنة التالية
+            const nextYear = nextBirthday.getFullYear() + 1;
+            nextBirthday = new Date(nextYear, userBirthDate.getMonth(), userBirthDate.getDate());
+            nextBirthdayElement.textContent = formatDateArabic(nextBirthday);
+            
+            // إعادة تشغيل العد التنازلي بعد إغلاق رسالة التهنئة
+            closeCelebrationBtn.addEventListener('click', closeCelebration);
+        }
+
+        // إغلاق رسالة التهنئة
+        function closeCelebration() {
+            celebrationMessage.classList.remove('active');
+            startCountdown();
+            stopConfetti();
+        }
+
+        // تشغيل الكونفيتي
+        function startConfetti(intensive = false) {
+            // إزالة الكونفيتي القديم إذا كان موجوداً
+            while (confettiElement.firstChild) {
+                confettiElement.removeChild(confettiElement.firstChild);
+            }
+            
+            // إنشاء عنصر SVG للكونفيتي
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(svgNS, "svg");
+            svg.setAttribute("viewBox", "0 0 100 100");
+            svg.setAttribute("preserveAspectRatio", "none");
+            
+            // إنشاء الكونفيتي
+            const confettiCount = intensive ? 50 : 15;
+            const colors = ['#f72585', '#4361ee', '#4cc9f0', '#f9c74f', '#7209b7'];
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const shape = Math.random() > 0.5 ? 'circle' : 'rect';
+                const confetti = document.createElementNS(svgNS, shape);
+                
+                const size = Math.random() * 2 + 1;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const opacity = Math.random() * 0.7 + 0.3;
+                
+                if (shape === 'circle') {
+                    confetti.setAttribute("cx", x);
+                    confetti.setAttribute("cy", y);
+                    confetti.setAttribute("r", size / 2);
+                } else {
+                    confetti.setAttribute("x", x);
+                    confetti.setAttribute("y", y);
+                    confetti.setAttribute("width", size);
+                    confetti.setAttribute("height", size * 1.5);
+                    confetti.setAttribute("rx", size / 4);
+                }
+                
+                confetti.setAttribute("fill", color);
+                confetti.setAttribute("opacity", opacity);
+                
+                svg.appendChild(confetti);
+            }
+            
+            confettiElement.appendChild(svg);
+            
+            // إيقاف الكونفيتي بعد فترة إذا لم يكن مكثفاً
+            if (!intensive) {
+                clearTimeout(confettiInterval);
+                confettiInterval = setTimeout(() => {
+                    stopConfetti();
+                }, 6000);
+            }
+        }
+
+        // إيقاف الكونفيتي
+        function stopConfetti() {
+            const svg = confettiElement.querySelector('svg');
+            if (svg) {
+                svg.style.opacity = '0';
+                setTimeout(() => {
+                    if (confettiElement.contains(svg)) {
+                        confettiElement.removeChild(svg);
+                    }
+                }, 500);
+            }
+        }
+
+        // مشاركة العد التنازلي
+        function shareCountdown() {
+            if (!userBirthDate) {
+                alert('الرجاء إدخال تاريخ الميلاد أولاً');
+                return;
+            }
+            
+            const shareData = {
+                title: 'عداد عيد ميلادي',
+                text: `تابع العد التنازلي لعيد ميلادي القادم في ${formatDateArabic(nextBirthday)}!`,
+                url: window.location.href
+            };
+            
+            if (navigator.share && navigator.canShare(shareData)) {
+                navigator.share(shareData)
+                    .then(() => console.log('تمت المشاركة بنجاح'))
+                    .catch((error) => {
+                        console.log('حدث خطأ في المشاركة:', error);
+                        copyToClipboard();
+                    });
+            } else {
+                copyToClipboard();
+            }
+        }
+
+        // نسخ إلى الحافظة
+        function copyToClipboard() {
+            if (!userBirthDate) {
+                alert('الرجاء إدخال تاريخ الميلاد أولاً');
+                return;
+            }
+            
+            const text = `عداد عيد ميلادي - تاريخ الميلاد: ${formatDateArabic(userBirthDate)} - العيد القادم: ${formatDateArabic(nextBirthday)}\n${window.location.href}`;
+            
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    const originalText = shareBtn.querySelector('span').textContent;
+                    shareBtn.querySelector('span').textContent = 'تم النسخ!';
+                    shareBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        shareBtn.querySelector('span').textContent = originalText;
+                        shareBtn.disabled = false;
+                    }, 2000);
+                })
+                .catch((error) => {
+                    console.error('فشل نسخ النص:', error);
+                    alert('تعذر نسخ الرابط. يمكنك نسخ الرابط يدوياً من شريط العنوان.');
+                });
+        }
+    </script>
+</body>
+</html>
